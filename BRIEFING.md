@@ -8,7 +8,7 @@
 - **Pais da Noiva:** Wesley Gomes Bezerra e Glícia Grazielle F. A. Bezerra
 - **Pais do Noivo:** Carlos Henrique P. Santos e Creuzamar Passos Santos
 - **Texto de Convite:** Convidam para a celebração do seu casamento
-- **Data e Hora:** 09 de Fevereiro de 2026 às 16:00
+- **Data e Hora:** 02 de Fevereiro de 2027 às 16:00
 - **Local:** ESPAÇO WIILIAM
 - **Endereço Completo:** Colônia Agrícola Córrego do Crispim - Chácara, 43 - Gama Leste, Brasília - DF
 - **WhatsApp para RSVP (Editar antes de publicar):** 5561999999999

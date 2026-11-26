@@ -14,10 +14,10 @@ document.addEventListener('DOMContentLoaded', () => {
 });
 
 /* -------------------------------------------------------------
- * 1. CONTAGEM REGRESSIVA PARA 09/02/2026 ÀS 16:00 (BRASÍLIA)
+ * 1. CONTAGEM REGRESSIVA PARA 02/02/2027 ÀS 16:00 (BRASÍLIA)
  * ----------------------------------------------------------- */
 function initCountdown() {
-  const weddingDate = new Date('2026-02-09T16:00:00-03:00').getTime();
+  const weddingDate = new Date('2027-02-02T16:00:00-03:00').getTime();
 
   const daysEl = document.getElementById('countdown-days');
   const hoursEl = document.getElementById('countdown-hours');
@@ -189,9 +189,9 @@ function initCalendarModal() {
   const details = encodeURIComponent("Celebração do casamento de Ana Luiza e Caio Henrique.\nVersículo: Efésios 5:31\nEsperamos você com muito carinho!");
   const location = encodeURIComponent("ESPAÇO WIILIAM - Colônia Agrícola Córrego do Crispim - Chácara, 43 - Gama Leste, Brasília - DF");
   
-  // 09/02/2026 16:00 BRT (-03:00) = 19:00:00Z até 23:59:00Z
-  const startTime = "20260209T190000Z";
-  const endTime = "20260210T030000Z";
+  // 02/02/2027 16:00 BRT (-03:00) = 19:00:00Z até 23:59:00Z
+  const startTime = "20270202T190000Z";
+  const endTime = "20270203T030000Z";
 
   if (gcalBtn) {
     gcalBtn.href = `https://calendar.google.com/calendar/render?action=TEMPLATE&text=${title}&dates=${startTime}/${endTime}&details=${details}&location=${location}`;
@@ -214,10 +214,10 @@ function downloadIcsFile() {
     'CALSCALE:GREGORIAN',
     'METHOD:PUBLISH',
     'BEGIN:VEVENT',
-    'UID:casamento-ana-luiza-caio-henrique-20260209',
-    'DTSTAMP:20260101T000000Z',
-    'DTSTART:20260209T190000Z',
-    'DTEND:20260210T030000Z',
+    'UID:casamento-ana-luiza-caio-henrique-20270202',
+    'DTSTAMP:20261126T000000Z',
+    'DTSTART:20270202T190000Z',
+    'DTEND:20270203T030000Z',
     'SUMMARY:Casamento Ana Luiza e Caio Henrique',
     'DESCRIPTION:Celebração do casamento de Ana Luiza e Caio Henrique.\\nVersículo: Efésios 5:31',
     'LOCATION:ESPAÇO WIILIAM - Colônia Agrícola Córrego do Crispim - Chácara, 43 - Gama Leste, Brasília - DF',
@@ -306,6 +306,55 @@ function initGiftList() {
     });
   }
 
+  const optPixBtn = document.getElementById('gift-opt-pix');
+  const optPersonalBtn = document.getElementById('gift-opt-personal');
+  const panelPix = document.getElementById('gift-panel-pix');
+  const panelPersonal = document.getElementById('gift-panel-personal');
+  let selectedGiftName = 'Presente';
+  let selectedGiftMode = 'Pix';
+
+  function updateModalWhatsApp() {
+    if (!whatsappLink) return;
+    const modeText = selectedGiftMode === 'Pix'
+      ? 'enviando o valor via Pix'
+      : 'entregando o presente pessoalmente';
+    const msg = encodeURIComponent(
+      `Olá Ana Luiza e Caio! Gostaria de presentear vocês com "${selectedGiftName}" (${modeText}) da lista de casamento!`
+    );
+    whatsappLink.href = `https://wa.me/${WHATSAPP_NUMBER}?text=${msg}`;
+  }
+
+  function setGiftMode(mode) {
+    selectedGiftMode = mode;
+    if (mode === 'Pix') {
+      if (optPixBtn) {
+        optPixBtn.classList.add('bg-[#C5A059]', 'text-white', 'border-[#C5A059]');
+        optPixBtn.classList.remove('bg-white', 'text-wedding-bronze', 'border-[#C5A059]/40');
+      }
+      if (optPersonalBtn) {
+        optPersonalBtn.classList.remove('bg-[#C5A059]', 'text-white', 'border-[#C5A059]');
+        optPersonalBtn.classList.add('bg-white', 'text-wedding-bronze', 'border-[#C5A059]/40');
+      }
+      if (panelPix) panelPix.classList.remove('hidden');
+      if (panelPersonal) panelPersonal.classList.add('hidden');
+    } else {
+      if (optPersonalBtn) {
+        optPersonalBtn.classList.add('bg-[#C5A059]', 'text-white', 'border-[#C5A059]');
+        optPersonalBtn.classList.remove('bg-white', 'text-wedding-bronze', 'border-[#C5A059]/40');
+      }
+      if (optPixBtn) {
+        optPixBtn.classList.remove('bg-[#C5A059]', 'text-white', 'border-[#C5A059]');
+        optPixBtn.classList.add('bg-white', 'text-wedding-bronze', 'border-[#C5A059]/40');
+      }
+      if (panelPersonal) panelPersonal.classList.remove('hidden');
+      if (panelPix) panelPix.classList.add('hidden');
+    }
+    updateModalWhatsApp();
+  }
+
+  if (optPixBtn) optPixBtn.addEventListener('click', () => setGiftMode('Pix'));
+  if (optPersonalBtn) optPersonalBtn.addEventListener('click', () => setGiftMode('Pessoalmente'));
+
   // Abrir modal ao clicar em "Presentear"
   giftCards.forEach(card => {
     const btn = card.querySelector('.gift-action-btn');
@@ -314,18 +363,13 @@ function initGiftList() {
     btn.addEventListener('click', () => {
       const name = card.getAttribute('data-name') || 'Presente';
       const category = card.getAttribute('data-category') || '';
+      selectedGiftName = name;
 
       if (modalTitle) modalTitle.textContent = name;
       if (modalCategory) modalCategory.textContent = category;
       if (modalPixKey) modalPixKey.value = OFFICIAL_PIX_KEY;
 
-      if (whatsappLink) {
-        const msg = encodeURIComponent(
-          `Olá Ana Luiza e Caio! Gostaria de presentear vocês com "${name}" da lista de casamento!`
-        );
-        whatsappLink.href = `https://wa.me/${WHATSAPP_NUMBER}?text=${msg}`;
-      }
-
+      setGiftMode('Pix');
       openGiftModal();
     });
   });
