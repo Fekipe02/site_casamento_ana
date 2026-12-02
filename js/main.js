@@ -1,4 +1,4 @@
-/**
+﻿/**
  * Casamento Ana Luiza e Caio Henrique
  * JavaScript Principal - Interatividades do Convite Digital
  */
@@ -41,10 +41,10 @@ document.addEventListener('DOMContentLoaded', () => {
 });
 
 /* -------------------------------------------------------------
- * 1. CONTAGEM REGRESSIVA PARA 02/02/2027 ÀS 16:00 (BRASÍLIA)
+ * 1. CONTAGEM REGRESSIVA PARA 09/02/2027 ÀS 16:00 (BRASÍLIA)
  * ----------------------------------------------------------- */
 function initCountdown() {
-  const weddingDate = new Date('2027-02-02T16:00:00-03:00').getTime();
+  const weddingDate = new Date('2027-02-09T16:00:00-03:00').getTime();
 
   const daysEl = document.getElementById('countdown-days');
   const hoursEl = document.getElementById('countdown-hours');
@@ -233,8 +233,8 @@ function initCalendarModal() {
   const details = encodeURIComponent("Celebração do casamento de Ana Luiza e Caio Henrique.\nVersículo: Efésios 5:31\nEsperamos você com muito carinho!");
   const location = encodeURIComponent("ESPAÇO WIILIAM - Colônia Agrícola Córrego do Crispim - Chácara, 43 - Gama Leste, Brasília - DF");
   
-  // 02/02/2027 16:00 BRT (-03:00) = 19:00:00Z até 23:59:00Z
-  const startTime = "20270202T190000Z";
+  // 09/02/2027 16:00 BRT (-03:00) = 19:00:00Z até 23:59:00Z
+  const startTime = "20270209T190000Z";
   const endTime = "20270203T030000Z";
 
   if (gcalBtn) {
@@ -258,9 +258,9 @@ function downloadIcsFile() {
     'CALSCALE:GREGORIAN',
     'METHOD:PUBLISH',
     'BEGIN:VEVENT',
-    'UID:casamento-ana-luiza-caio-henrique-20270202',
+    'UID:casamento-ana-luiza-caio-henrique-20270209',
     'DTSTAMP:20261126T000000Z',
-    'DTSTART:20270202T190000Z',
+    'DTSTART:20270209T190000Z',
     'DTEND:20270203T030000Z',
     'SUMMARY:Casamento Ana Luiza e Caio Henrique',
     'DESCRIPTION:Celebração do casamento de Ana Luiza e Caio Henrique.\\nVersículo: Efésios 5:31',
