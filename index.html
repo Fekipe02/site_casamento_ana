@@ -46,6 +46,14 @@
 
   <!-- Custom Stylesheet -->
   <link rel="stylesheet" href="css/style.css">
+  <script>
+    if ('scrollRestoration' in history) {
+      history.scrollRestoration = 'manual';
+    }
+    if (!window.location.hash) {
+      window.scrollTo(0, 0);
+    }
+  </script>
 </head>
 <body class="bg-wedding-paper text-wedding-bronze min-h-screen flex flex-col font-sans antialiased selection:bg-[#C5A059]/20 selection:text-[#5B492A]">
 
@@ -57,7 +65,7 @@
       
       <!-- Monograma AC Navbar -->
       <a href="#inicio" class="flex items-center gap-3 group focus:outline-none" aria-label="Início - Ana Luiza e Caio Henrique">
-        <img src="assets/images/monograma.jpg" alt="Monograma AC" class="w-10 h-10 object-contain monogram-blend transition-transform duration-300 group-hover:scale-105">
+        <img src="assets/images/monograma.png" alt="Monograma AC" class="w-10 h-10 object-contain transition-transform duration-300 group-hover:scale-105">
         <span class="font-editorial text-lg md:text-xl tracking-[0.15em] uppercase text-wedding-bronze font-medium hidden sm:inline">
           Ana Luiza &amp; Caio
         </span>
@@ -110,8 +118,9 @@
         <circle cx="6" cy="18" r="3"></circle>
         <circle cx="18" cy="16" r="3"></circle>
       </svg>
-      <span id="music-text" class="font-editorial text-sm tracking-wide">Música do Convite</span>
+      <span id="music-text" class="font-editorial text-sm tracking-wide">My Only One</span>
     </button>
+    <audio id="wedding-audio" src="assets/audio/my-only-one.mp3" loop preload="none"></audio>
   </div>
 
   <!-- ============================================================== -->
@@ -219,7 +228,7 @@
           <!-- 1. Monograma AC Centralizado -->
           <div class="flex justify-center mb-6 sm:mb-8">
             <div class="relative w-28 h-28 sm:w-32 sm:h-32 flex items-center justify-center">
-              <img src="assets/images/monograma.jpg" alt="Monograma AC - Ana Luiza e Caio Henrique" class="w-full h-full object-contain monogram-blend animate-glow">
+              <img src="assets/images/monograma.png" alt="Monograma AC - Ana Luiza e Caio Henrique" class="w-full h-full object-contain animate-glow">
             </div>
           </div>
 
@@ -858,8 +867,12 @@
           </div>
         </div>
 
-        <!-- Grade Estática de Presentes (Todos os 39 itens visíveis diretamente no HTML) -->
+        <!-- Grade Estática de Presentes -->
         <div id="gifts-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5 text-left">
+          <div class="gift-card bg-white/90 backdrop-blur rounded-2xl p-5 border border-[#C5A059]/25 flex flex-col justify-between" data-category="Eletrodomésticos" data-name="Batedeira">
+            <div><span class="inline-block text-[10px] font-semibold px-2.5 py-0.5 rounded-full bg-[#FCF9F2] text-wedding-gold border border-[#C5A059]/30 uppercase tracking-wider mb-2.5">Eletrodomésticos</span><h4 class="font-editorial font-bold text-lg text-wedding-bronze">Batedeira</h4></div>
+            <div class="mt-4 pt-3 border-t border-[#C5A059]/15"><button type="button" class="gift-action-btn text-xs font-semibold uppercase tracking-wider text-wedding-gold hover:text-wedding-bronze transition-colors flex items-center gap-1.5"><span>Presentear</span><svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path></svg></button></div>
+          </div>
           <div class="gift-card bg-white/90 backdrop-blur rounded-2xl p-5 border border-[#C5A059]/25 flex flex-col justify-between" data-category="Cozinha" data-name="Talheres">
             <div><span class="inline-block text-[10px] font-semibold px-2.5 py-0.5 rounded-full bg-[#FCF9F2] text-wedding-gold border border-[#C5A059]/30 uppercase tracking-wider mb-2.5">Cozinha</span><h4 class="font-editorial font-bold text-lg text-wedding-bronze">Talheres</h4></div>
             <div class="mt-4 pt-3 border-t border-[#C5A059]/15"><button type="button" class="gift-action-btn text-xs font-semibold uppercase tracking-wider text-wedding-gold hover:text-wedding-bronze transition-colors flex items-center gap-1.5"><span>Presentear</span><svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path></svg></button></div>
@@ -1085,49 +1098,21 @@
             </form>
           </div>
 
-          <!-- Bloco Visual QR Code Estilizado com Monograma C no Centro -->
+          <!-- Bloco Visual QR Code Oficial -->
           <div class="bg-white/90 backdrop-blur-sm rounded-2xl p-6 sm:p-8 border border-[#C5A059]/30 shadow-sm flex flex-col items-center justify-center text-center">
             <span class="text-[11px] font-semibold tracking-[0.2em] text-wedding-gold uppercase mb-3">Acesso Rápido</span>
             
-            <div class="relative w-44 h-44 p-3 bg-[#FCF9F2] rounded-2xl border border-[#C5A059]/40 shadow-inner flex items-center justify-center mb-4">
-              <!-- SVG QR Code Estilizado Dourado/Bronze -->
-              <svg class="w-full h-full" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
-                <!-- Cantos de Posicionamento QR -->
-                <rect x="6" y="6" width="24" height="24" rx="3" stroke="#5B492A" stroke-width="3.5"/>
-                <rect x="13" y="13" width="10" height="10" rx="1.5" fill="#C5A059"/>
-                <rect x="70" y="6" width="24" height="24" rx="3" stroke="#5B492A" stroke-width="3.5"/>
-                <rect x="77" y="13" width="10" height="10" rx="1.5" fill="#C5A059"/>
-                <rect x="6" y="70" width="24" height="24" rx="3" stroke="#5B492A" stroke-width="3.5"/>
-                <rect x="13" y="77" width="10" height="10" rx="1.5" fill="#C5A059"/>
-                <!-- Módulos Decorativos QR -->
-                <rect x="36" y="8" width="5" height="5" rx="1" fill="#5B492A"/>
-                <rect x="46" y="8" width="5" height="5" rx="1" fill="#C5A059"/>
-                <rect x="56" y="8" width="5" height="5" rx="1" fill="#5B492A"/>
-                <rect x="36" y="18" width="5" height="5" rx="1" fill="#C5A059"/>
-                <rect x="56" y="18" width="5" height="5" rx="1" fill="#5B492A"/>
-                <rect x="8" y="36" width="5" height="5" rx="1" fill="#5B492A"/>
-                <rect x="18" y="36" width="5" height="5" rx="1" fill="#C5A059"/>
-                <rect x="8" y="48" width="5" height="5" rx="1" fill="#C5A059"/>
-                <rect x="18" y="58" width="5" height="5" rx="1" fill="#5B492A"/>
-                <rect x="77" y="36" width="5" height="5" rx="1" fill="#5B492A"/>
-                <rect x="87" y="46" width="5" height="5" rx="1" fill="#C5A059"/>
-                <rect x="77" y="56" width="5" height="5" rx="1" fill="#5B492A"/>
-                <rect x="87" y="70" width="5" height="5" rx="1" fill="#5B492A"/>
-                <rect x="70" y="77" width="5" height="5" rx="1" fill="#C5A059"/>
-                <rect x="82" y="85" width="8" height="8" rx="1.5" fill="#C5A059"/>
-                <rect x="40" y="80" width="5" height="5" rx="1" fill="#5B492A"/>
-                <rect x="52" y="85" width="5" height="5" rx="1" fill="#C5A059"/>
-                <rect x="60" y="74" width="5" height="5" rx="1" fill="#5B492A"/>
-                <!-- Centro com Monograma C -->
-                <rect x="34" y="34" width="32" height="32" rx="6" fill="#FCF9F2" stroke="#C5A059" stroke-width="1.5"/>
-                <text x="50" y="58" text-anchor="middle" font-family="'Alex Brush', 'Cormorant Garamond', serif" font-size="28" fill="#C5A059" font-weight="bold">C</text>
-              </svg>
+            <div class="relative w-44 h-44 p-2.5 bg-white rounded-2xl border border-[#C5A059]/40 shadow-inner flex items-center justify-center mb-4">
+              <img src="assets/images/qrcode-rsvp.jpg" alt="QR Code Confirmação de Presença WhatsApp" class="w-full h-full object-contain rounded-lg">
             </div>
 
-            <h3 class="font-editorial font-bold text-lg text-wedding-bronze">Convite Digital</h3>
+            <h3 class="font-editorial font-bold text-lg text-wedding-bronze">Confirmação por QR Code</h3>
             <p class="text-xs text-wedding-bronze-light mt-1 leading-relaxed">
-              Compartilhe nosso site com familiares ou salve este cartão para acessar rapidamente no dia.
+              Aponte a câmera para confirmar sua presença pelo WhatsApp:
             </p>
+            <a href="https://wa.me/5561985974100" target="_blank" rel="noopener noreferrer" class="mt-2 inline-flex items-center gap-1.5 text-xs font-semibold text-wedding-gold hover:text-wedding-bronze transition-colors">
+              <span>+55 61 98597-4100</span>
+            </a>
           </div>
         </div>
       </section>
@@ -1220,7 +1205,7 @@
         </div>
 
         <div class="flex flex-col sm:flex-row items-center justify-between gap-3 pt-1">
-          <a id="modal-whatsapp-link" href="https://wa.me/5561999999999" target="_blank" class="w-full sm:w-auto px-5 py-2.5 rounded-full bg-[#25D366] hover:bg-[#20bd5a] text-white text-xs font-medium tracking-wide flex items-center justify-center gap-2 transition-all shadow-sm">
+          <a id="modal-whatsapp-link" href="https://wa.me/556192458801" target="_blank" rel="noopener noreferrer" class="w-full sm:w-auto px-5 py-2.5 rounded-full bg-[#25D366] hover:bg-[#20bd5a] text-white text-xs font-medium tracking-wide flex items-center justify-center gap-2 transition-all shadow-sm">
             <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24">
               <path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946.003-6.556 5.338-11.891 11.893-11.891 3.181.001 6.167 1.24 8.413 3.488 2.245 2.248 3.481 5.236 3.48 8.414-.003 6.557-5.338 11.892-11.893 11.892-1.99-.001-3.951-.5-5.688-1.448l-6.305 1.654zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884-.001 2.225.651 3.891 1.746 5.634l-.999 3.648 3.742-.981z"/>
             </svg>

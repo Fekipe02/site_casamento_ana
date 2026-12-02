@@ -3,7 +3,34 @@
  * JavaScript Principal - Interatividades do Convite Digital
  */
 
+if ('scrollRestoration' in history) {
+  history.scrollRestoration = 'manual';
+}
+
+let userInteractedScroll = false;
+['wheel', 'touchstart', 'keydown'].forEach(evt => {
+  window.addEventListener(evt, () => {
+    userInteractedScroll = true;
+  }, { once: true, passive: true });
+});
+
+function scrollToTopOnLoad(force = false) {
+  if (window.location.hash) return;
+  if (!force && userInteractedScroll) return;
+  document.documentElement.scrollTop = 0;
+  document.body.scrollTop = 0;
+  window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
+}
+
+scrollToTopOnLoad(true);
+window.addEventListener('pageshow', () => scrollToTopOnLoad(true));
+window.addEventListener('load', () => {
+  scrollToTopOnLoad();
+  setTimeout(() => scrollToTopOnLoad(), 100);
+});
+
 document.addEventListener('DOMContentLoaded', () => {
+  scrollToTopOnLoad(true);
   initCountdown();
   initMobileMenu();
   initAudioPlayer();
@@ -84,7 +111,7 @@ function initMobileMenu() {
 }
 
 /* -------------------------------------------------------------
- * 3. ÁUDIO / MÚSICA DO CONVITE (Web Audio API Melódica + Fallback)
+ * 3. ÁUDIO / MÚSICA DO CONVITE ("My Only One")
  * ----------------------------------------------------------- */
 let audioCtx = null;
 let isPlayingAudio = false;
@@ -94,24 +121,41 @@ function initAudioPlayer() {
   const musicBtn = document.getElementById('music-toggle-btn');
   const musicIcon = document.getElementById('music-icon');
   const musicText = document.getElementById('music-text');
+  const audioEl = document.getElementById('wedding-audio');
 
   if (!musicBtn) return;
 
-  musicBtn.addEventListener('click', () => {
-    if (!isPlayingAudio) {
-      startAmbientMusic();
-      isPlayingAudio = true;
+  function setPlayingUI(playing) {
+    isPlayingAudio = playing;
+    if (playing) {
       if (musicIcon) musicIcon.classList.add('animate-spin');
-      if (musicText) musicText.textContent = 'Pausar Melodia';
+      if (musicText) musicText.textContent = 'Pausar • My Only One';
       musicBtn.classList.add('bg-[#C5A059]', 'text-white');
       musicBtn.classList.remove('bg-white/90', 'text-[#5B492A]');
     } else {
-      stopAmbientMusic();
-      isPlayingAudio = false;
       if (musicIcon) musicIcon.classList.remove('animate-spin');
-      if (musicText) musicText.textContent = 'Música do Convite';
+      if (musicText) musicText.textContent = 'My Only One';
       musicBtn.classList.remove('bg-[#C5A059]', 'text-white');
       musicBtn.classList.add('bg-white/90', 'text-[#5B492A]');
+    }
+  }
+
+  musicBtn.addEventListener('click', () => {
+    if (!isPlayingAudio) {
+      setPlayingUI(true);
+      if (audioEl) {
+        audioEl.play().catch(() => {
+          startAmbientMusic();
+        });
+      } else {
+        startAmbientMusic();
+      }
+    } else {
+      if (audioEl && !audioEl.paused) {
+        audioEl.pause();
+      }
+      stopAmbientMusic();
+      setPlayingUI(false);
     }
   });
 }
@@ -241,7 +285,8 @@ function downloadIcsFile() {
  * 5. LISTA DE PRESENTES ESTÁTICA (FILTRO, BUSCA E MODAL PIX)
  * ----------------------------------------------------------- */
 const OFFICIAL_PIX_KEY = "daa47fc1-c89c-4df3-a29f-89f05c273a2f";
-const WHATSAPP_NUMBER = "5561999999999";
+const WHATSAPP_GIFTS_NUMBER = "556192458801";
+const WHATSAPP_RSVP_NUMBER = "5561985974100";
 
 function initGiftList() {
   const toast = document.getElementById('pix-toast');
@@ -321,7 +366,7 @@ function initGiftList() {
     const msg = encodeURIComponent(
       `Olá Ana Luiza e Caio! Gostaria de presentear vocês com "${selectedGiftName}" (${modeText}) da lista de casamento!`
     );
-    whatsappLink.href = `https://wa.me/${WHATSAPP_NUMBER}?text=${msg}`;
+    whatsappLink.href = `https://wa.me/${WHATSAPP_GIFTS_NUMBER}?text=${msg}`;
   }
 
   function setGiftMode(mode) {
@@ -549,7 +594,7 @@ function initRSVPForm() {
       text += `\n*Recado:* ${message}`;
     }
 
-    const url = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(text)}`;
+    const url = `https://wa.me/${WHATSAPP_RSVP_NUMBER}?text=${encodeURIComponent(text)}`;
     window.open(url, '_blank', 'noopener,noreferrer');
   });
 }
