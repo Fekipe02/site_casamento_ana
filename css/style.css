@@ -11,10 +11,18 @@
 }
 
 html {
-  scroll-behavior: smooth;
   background-color: var(--color-ivory);
   color: var(--color-bronze);
   font-family: 'Montserrat', sans-serif;
+  overflow-anchor: none;
+}
+
+html.smooth-scroll {
+  scroll-behavior: smooth;
+}
+
+body {
+  overflow-anchor: none;
 }
 
 /* Tipografias */

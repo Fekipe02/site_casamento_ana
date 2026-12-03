@@ -26,7 +26,13 @@ scrollToTopOnLoad(true);
 window.addEventListener('pageshow', () => scrollToTopOnLoad(true));
 window.addEventListener('load', () => {
   scrollToTopOnLoad();
-  setTimeout(() => scrollToTopOnLoad(), 100);
+  requestAnimationFrame(() => scrollToTopOnLoad());
+  setTimeout(() => scrollToTopOnLoad(), 50);
+  setTimeout(() => scrollToTopOnLoad(), 150);
+  setTimeout(() => {
+    scrollToTopOnLoad();
+    document.documentElement.classList.add('smooth-scroll');
+  }, 350);
 });
 
 document.addEventListener('DOMContentLoaded', () => {
