@@ -237,7 +237,7 @@ function initCalendarModal() {
 
   const title = encodeURIComponent("Casamento Ana Luiza e Caio Henrique");
   const details = encodeURIComponent("Celebração do casamento de Ana Luiza e Caio Henrique.\nVersículo: Efésios 5:31\nEsperamos você com muito carinho!");
-  const location = encodeURIComponent("ESPAÇO WIILIAM - Colônia Agrícola Córrego do Crispim - Chácara, 43 - Gama Leste, Brasília - DF");
+  const location = encodeURIComponent("ESPAÇO WILLIAM - Colônia Agrícola Córrego do Crispim - Chácara, 43 - Gama Leste, Brasília - DF");
   
   // 09/02/2027 16:00 BRT (-03:00) = 19:00:00Z até 23:59:00Z
   const startTime = "20270209T190000Z";
@@ -270,7 +270,7 @@ function downloadIcsFile() {
     'DTEND:20270203T030000Z',
     'SUMMARY:Casamento Ana Luiza e Caio Henrique',
     'DESCRIPTION:Celebração do casamento de Ana Luiza e Caio Henrique.\\nVersículo: Efésios 5:31',
-    'LOCATION:ESPAÇO WIILIAM - Colônia Agrícola Córrego do Crispim - Chácara, 43 - Gama Leste, Brasília - DF',
+    'LOCATION:ESPAÇO WILLIAM - Colônia Agrícola Córrego do Crispim - Chácara, 43 - Gama Leste, Brasília - DF',
     'STATUS:CONFIRMED',
     'END:VEVENT',
     'END:VCALENDAR'
